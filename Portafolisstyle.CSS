@@ -1,0 +1,310 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Verdana, sans-serif;
+    background-color: #15151e; 
+    color: #f4f4f4;
+    line-height: 1.6;
+    margin-top: 45px; /* Espai perquè la barra fixa no tapi el contingut */
+}
+
+/*BARRA SUPERIOR FIXA*/
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #0b0b0f;
+    padding: 12px 30px;
+    /* Flexbox per alinear a dreta i esquerra */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e10600;
+    z-index: 1000;
+}
+
+.topbar a {
+    color: #e10600;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.topbar {
+    text-decoration: underline;
+}
+
+/*CAPÇALERA I TÍTOL*/
+.titol {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 35px 20px;
+    background: linear-gradient(to right, #15151e, #9e0400, #15151e);
+}
+
+.titol h1 {
+    text-align: center;
+    font-size: 55px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #ffffff;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+.titol img {
+    width: 110px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/*MENÚ HORITZONTAL ENGANXAT*/
+.Menú {
+    background-color: #e10600;
+    padding: 15px 20px;
+    /* Flexbox horitzontal centrat */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    /* Es queda enganxat a dalt en baixar */
+    position: sticky;
+    top: 45px;
+    z-index: 100;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.Menú h2 {
+    display: none;
+}
+
+.Menú a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 15px;
+    padding: 6px 12px;
+    border-radius: 5px;
+}
+
+/*CONTENIDOR CENTRAL I SECCIONS*/
+.Cos {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.seccio {
+    background-color: #1f1f2b;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 35px;
+    border-left: 5px solid #e10600;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.seccio h2 {
+    font-size: 28px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    color: #ffffff;
+    border-bottom: 1px solid #38384a;
+    padding-bottom: 10px;
+}
+
+.Paragraf {
+    font-size: 17px;
+    color: #dcdce6;
+}
+
+.Paragraf a {
+    color: #e10600; /* Vermell oficial F1 */
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* GRAELLA D'EQUIPS*/
+#equips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 20px;
+}
+
+#equips h2 {
+    width: 100%;
+}
+
+.imatge {
+    background-color: #2a2a38;
+    border-radius: 10px;
+    width: 220px;
+    padding: 10px;
+    text-align: center;
+    border-bottom: 3px solid #e10600;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.imatge img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.imatge h3 {
+    padding-top: 10px;
+    font-size: 18px;
+    color: #ffffff;
+}
+
+/* PILOTS, CIRCUITS I TAULA */
+#pilots {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dues columnes iguals (esquerra i dreta) */
+    grid-template-areas: 
+        "titol-pilots titol-pilots"
+        "text-pilots  gif-pilots";
+    gap: 20px;
+    align-items: center;
+}
+
+#pilots h2 {
+    grid-area: titol-pilots; /* Ocupa les dues columnes de dalt */
+}
+
+.llista-pilots {
+    grid-area: text-pilots; /* Col·loca la llista a la columna esquerra */
+    list-style: none;
+    font-size: 17px;
+    color: #dcdce6;
+}
+
+.llista-pilots li {
+    margin-bottom: 14px;
+}
+
+.llista-pilots strong {
+    display: block;
+    color: #e10600;
+    font-size: 20px;
+}
+
+#pilots img {
+    grid-area: gif-pilots; /* Manté el GIF a la columna dreta *(amb ajuda de IA)*/
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+    border-bottom: 3px solid #e10600;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+.circuitss p {
+    background-color: #2a2a38;
+    padding: 12px 18px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border-left: 3px solid #ffffff;
+}
+
+.circuitss b {
+    color: #e10600;
+}
+
+.taula {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: #2a2a38;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.taula th, .taula td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid #38384a;
+}
+
+.taula thead {
+    background-color: #e10600;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+/*SECCIÓ VÍDEO I PEU DE PÀGINA */
+#video {
+    text-align: center;
+}
+
+#video h2 {
+    text-align: left;
+}
+
+#video iframe {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+.Peu {
+    position: relative; 
+    background-color: #0b0b0f;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 50px;
+    border-top: 3px solid #e10600;
+    color: #a0a0b0;
+}
+
+.Peu h3 {
+    color: #ffffff;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.Peu a { 
+    position: absolute; /* Col·locat a un costat */
+    right: 30px;
+    bottom: 25px;
+    background-color: #e10600;
+    color: #ffffff; 
+    font-weight: bold; 
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+}
+
+/*ADAPTACIÓ PER A MÒBILS*/
+@media (max-width: 600px) {
+    .titol {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .Menú {
+        flex-direction: column;
+        position: static;
+    }
+
+    #equips {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #pilots {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "titol-pilots"
+            "text-pilots"
+            "gif-pilots";
+    }
+}
